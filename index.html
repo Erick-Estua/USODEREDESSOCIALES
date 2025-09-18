@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manejo Adecuado de Redes Sociales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --facebook: #3b5998;
+            --instagram: #E1306C;
+            --twitter: #1DA1F2;
+            --youtube: #FF0000;
+            --tiktok: #000000;
+            --whatsapp: #25D366;
+            --dark-bg: #0f0f1e;
+            --dark-card: #1a1a2e;
+            --neon-red: #ff003c;
+            --neon-blue: #00c2ff;
+            --neon-green: #00ff99;
+            --neon-yellow: #ffff00;
+            --neon-purple: #c724ff;
+            --text: #ffffff;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            padding: 10px;
+            border: 3px solid var(--neon-red);
+            box-shadow: 0 0 15px var(--neon-red);
+        }
+        
+        /* Fondo animado con iconos de redes sociales */
+        .background-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .icon {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+            text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+            z-index: -1;
+        }
+        
+        .facebook-icon { color: var(--neon-blue); }
+        .instagram-icon { color: var(--neon-purple); }
+        .twitter-icon { color: var(--neon-blue); }
+        .youtube-icon { color: var(--neon-red); }
+        .tiktok-icon { color: var(--neon-green); }
+        .whatsapp-icon { color: var(--neon-green); }
+        .snapchat-icon { color: var(--neon-yellow); }
+        .discord-icon { color: var(--neon-purple); }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        @keyframes glow {
+            0% {
+                opacity: 0.3;
+                text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+            }
+            50% {
+                opacity: 0.6;
+                text-shadow: 0 0 15px currentColor, 0 0 30px currentColor, 0 0 45px currentColor;
+            }
+            100% {
+                opacity: 0.3;
+                text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+            }
+        }
+        
+        header {
+            background: rgba(26, 26, 46, 0.8);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin: 2rem auto;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--neon-red);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.5);
+            border-radius: 15px;
+            max-width: 1200px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(0, 194, 255, 0.5);
+        }
+        
+        .header-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1.5s ease;
+            background: rgba(26, 26, 46, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 194, 255, 0.5);
+        }
+        
+        .intro p {
+            font-size: 1.2rem;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+        
+        .social-media-definition {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2rem auto 3rem;
+            animation: slideInRight 1s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 15px rgba(199, 36, 255, 0.5);
+        }
+        
+        .social-media-definition h2 {
+            color: var(--neon-purple);
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+            text-shadow: 0 0 10px rgba(199, 36, 255, 0.5);
+        }
+        
+        .social-media-definition p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 4rem;
+        }
+        
+        .card {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 1s ease;
+            animation-fill-mode: both;
+            backdrop-filter: blur(10px);
+            border: 1px solid;
+        }
+        
+        .card:nth-child(1) {
+            animation-delay: 0.2s;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 153, 0.5);
+        }
+        
+        .card:nth-child(2) {
+            animation-delay: 0.4s;
+            border-color: var(--neon-red);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.5);
+        }
+        
+        .card:nth-child(3) {
+            animation-delay: 0.6s;
+            border-color: var(--neon-yellow);
+            box-shadow: 0 0 15px rgba(255, 255, 0, 0.5);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .card h2 {
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.8rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h2 i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .ventajas h2 {
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(0, 255, 153, 0.5);
+        }
+        
+        .desventajas h2 {
+            color: var(--neon-red);
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.5);
+        }
+        
+        .consejos h2 {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+        
+        li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        li:before {
+            content: "•";
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+        
+        .ventajas li:before {
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+        
+        .desventajas li:before {
+            color: var(--neon-red);
+            text-shadow: 0 0 5px var(--neon-red);
+        }
+        
+        .consejos li:before {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 5px var(--neon-yellow);
+        }
+        
+        .quote-section {
+            background: rgba(26, 26, 46, 0.8);
+            color: white;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            border-radius: 15px;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 194, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .author {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--neon-blue);
+        }
+        
+        .social-platforms {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 3rem 0;
+        }
+        
+        .platform {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 1.5rem;
+            width: 150px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            animation: fadeIn 1s ease;
+            animation-fill-mode: both;
+            backdrop-filter: blur(10px);
+            border: 1px solid;
+            box-shadow: 0 0 15px rgba(0, 194, 255, 0.3);
+        }
+        
+        .platform:nth-child(1) { animation-delay: 0.1s; border-color: var(--neon-purple); box-shadow: 0 0 15px rgba(199, 36, 255, 0.5); }
+        .platform:nth-child(2) { animation-delay: 0.2s; border-color: var(--neon-red); box-shadow: 0 0 15px rgba(255, 0, 60, 0.5); }
+        .platform:nth-child(3) { animation-delay: 0.3s; border-color: var(--neon-green); box-shadow: 0 0 15px rgba(0, 255, 153, 0.5); }
+        .platform:nth-child(4) { animation-delay: 0.4s; border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 194, 255, 0.5); }
+        .platform:nth-child(5) { animation-delay: 0.5s; border-color: var(--neon-red); box-shadow: 0 0 15px rgba(255, 0, 60, 0.5); }
+        .platform:nth-child(6) { animation-delay: 0.6s; border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 194, 255, 0.5); }
+        
+        .platform:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+        
+        .platform i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .instagram i { color: var(--neon-purple); }
+        .tiktok i { color: var(--neon-green); }
+        .whatsapp i { color: var(--neon-green); }
+        .facebook i { color: var(--neon-blue); }
+        .youtube i { color: var(--neon-red); }
+        .twitter i { color: var(--neon-blue); }
+        
+        /* Modal de inicio de actividad */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(15, 15, 30, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal-content {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 2.5rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: modalFadeIn 0.5s ease;
+            border: 2px solid var(--neon-red);
+            box-shadow: 0 0 20px var(--neon-red);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--neon-red);
+            transition: color 0.3s;
+            text-shadow: 0 0 5px var(--neon-red);
+        }
+        
+        .close-modal:hover {
+            color: white;
+        }
+        
+        .modal-content h2 {
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--neon-green);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--neon-blue);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(15, 15, 30, 0.8);
+            color: white;
+            box-shadow: 0 0 10px rgba(0, 194, 255, 0.3);
+        }
+        
+        .start-activity-btn {
+            display: block;
+            margin: 3rem auto;
+            padding: 1.2rem 2.5rem;
+            background: rgba(26, 26, 46, 0.8);
+            color: white;
+            border: 2px solid var(--neon-red);
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 15px var(--neon-red);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+        
+        .start-activity-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 25px var(--neon-red);
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 15px var(--neon-red);
+            }
+            50% {
+                box-shadow: 0 0 25px var(--neon-red);
+            }
+            100% {
+                box-shadow: 0 0 15px var(--neon-red);
+            }
+        }
+        
+        .quiz-container {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 3rem auto;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+            display: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+        
+        .quiz-container h2 {
+            color: var(--neon-blue);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .question {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid var(--neon-purple);
+            border-radius: 15px;
+            transition: border-color 0.3s ease;
+            background: rgba(15, 15, 30, 0.5);
+            box-shadow: 0 0 10px rgba(199, 36, 255, 0.3);
+        }
+        
+        .question:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+        
+        .question p {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: white;
+        }
+        
+        .options label {
+            display: block;
+            margin-bottom: 0.8rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .options label:hover {
+            background: rgba(0, 194, 255, 0.2);
+            transform: translateX(5px);
+        }
+        
+        button {
+            background: rgba(26, 26, 46, 0.8);
+            color: white;
+            border: 2px solid var(--neon-green);
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 2rem auto;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 15px var(--neon-green);
+            font-weight: bold;
+        }
+        
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 25px var(--neon-green);
+        }
+        
+        #result {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            background: rgba(15, 15, 30, 0.5);
+            color: white;
+            border: 1px solid var(--neon-yellow);
+            box-shadow: 0 0 15px var(--neon-yellow);
+        }
+        
+        .student-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2rem auto;
+            max-width: 500px;
+            display: none;
+            animation: fadeInUp 0.5s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 20px var(--neon-purple);
+        }
+        
+        .student-card h3 {
+            color: var(--neon-purple);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px var(--neon-purple);
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-item {
+            background: rgba(15, 15, 30, 0.5);
+            padding: 0.8rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--neon-blue);
+        }
+        
+        .info-item label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.3rem;
+            color: var(--neon-green);
+        }
+        
+        .info-item span {
+            color: white;
+        }
+        
+        .score-display {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 1rem;
+            background: rgba(15, 15, 30, 0.5);
+            border-radius: 15px;
+            margin-top: 1rem;
+            color: white;
+            border: 1px solid var(--neon-red);
+            box-shadow: 0 0 15px var(--neon-red);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem;
+            margin-top: 3rem;
+            background: rgba(26, 26, 46, 0.8);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+            border-radius: 15px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from { 
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .animated {
+            opacity: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .card-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .social-platforms {
+                gap: 15px;
+            }
+            
+            .platform {
+                width: 120px;
+                padding: 1rem;
+            }
+            
+            .platform i {
+                font-size: 2.5rem;
+            }
+            
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+            
+            body {
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo animado con iconos -->
+    <div class="background-icons" id="backgroundIcons"></div>
+    
+    <header>
+        <div class="container">
+            <h1>Manejo Adecuado de Redes Sociales</h1>
+            <p class="header-subtitle">Conoce cómo usar las redes sociales de forma segura y responsable</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <p>Las redes sociales forman parte de nuestra vida diaria, especialmente para los jóvenes. Aprender a utilizarlas correctamente es esencial para disfrutar de sus beneficios y evitar sus riesgos. En esta página encontrarás información valiosa para navegar de forma segura en el mundo digital.</p>
+        </section>
+        
+        <section class="social-media-definition">
+            <h2>¿Qué son las Redes Sociales?</h2>
+            <p>Las redes sociales son plataformas digitales que permiten a las personas conectarse, interactuar y compartir contenido con otras personas en todo el mundo. Estas herramientas facilitan la comunicación instantánea, el intercambio de ideas y la creación de comunidades virtuales con intereses comunes.</p>
+            
+            <p>En la actualidad, las redes sociales se utilizan para múltiples propósitos: mantener contacto con familiares y amigos, compartir momentos especiales, informarse sobre noticias y eventos, promover negocios y emprendimientos, entretenerse con contenido multimedia, y participar en debates sobre temas de interés.</p>
+            
+            <p>En la era digital actual, conocer y entender el funcionamiento de las redes sociales es fundamental. Estas plataformas han transformado la manera en que nos comunicamos, aprendemos y nos relacionamos. Para los jóvenes, representan tanto una oportunidad de desarrollo como un potencial riesgo si no se utilizan adecuadamente. Por eso, es crucial desarrollar competencias digitales que permitan un uso crítico, seguro y responsable de estas herramientas.</p>
+        </section>
+        
+        <section class="quote-section">
+            <div class="quote">
+                "La tecnología es solo una herramienta. Para conseguir que los niños trabajen juntos y motivarlos, el profesor es lo más importante."
+            </div>
+            <div class="author">- Bill Gates</div>
+        </section>
+        
+        <div class="card-container">
+            <div class="card ventajas">
+                <h2><i class="fas fa-thumbs-up"></i> Ventajas de las Redes Sociales</h2>
+                <ul>
+                    <li>Mantenerte en contacto con amigos y familiares</li>
+                    <li>Compartir tus intereses y aficiones con otras personas</li>
+                    <li>Encontrar comunidades con gustos similares a los tuyos</li>
+                    <li>Aprender cosas nuevas y estar informado</li>
+                    <li>Expresar tu creatividad mediante fotos, videos y escritos</li>
+                </ul>
+            </div>
+            
+            <div class="card desventajas">
+                <h2><i class="fas fa-thumbs-down"></i> Desventajas y Riesgos</h2>
+                <ul>
+                    <li>Pérdida de tiempo si no se usan con moderación</li>
+                    <li>Ciberacoso o bullying por parte de otros usuarios</li>
+                    <li>Exposición a contenido inapropiado para tu edad</li>
+                    <li>Riesgo de compartir demasiada información personal</li>
+                    <li>Compararte constantemente con otros puede afectar tu autoestima</li>
+                </ul>
+            </div>
+            
+            <div class="card consejos">
+                <h2><i class="fas fa-lightbulb"></i> Consejos para un uso seguro</h2>
+                <ul>
+                    <li>Configura tus perfiles como privados</li>
+                    <li>No aceptes solicitudes de amistad de desconocidos</li>
+                    <li>Piensa bien antes de publicar algo: ¿te sentirías bien si lo viesen tus padres o profesores?</li>
+                    <li>No compartas información personal como tu dirección, teléfono o colegio</li>
+                    <li>Establece límites de tiempo para el uso de redes sociales</li>
+                    <li>Si algo te hace sentir incómodo, habla con un adulto de confianza</li>
+                </ul>
+            </div>
+        </div>
+        
+        <section class="quote-section">
+            <div class="quote">
+                "Las redes sociales no son medios para que los adolescentes escapen de su vida, sino herramientas para que la amplifiquen."
+            </div>
+            <div class="author">- Sherry Turkle</div>
+        </section>
+        
+        <h2 style="text-align: center; margin: 2rem 0; color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue);">Plataformas de Redes Sociales Populares</h2>
+        <div class="social-platforms">
+            <div class="platform instagram">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </div>
+            <div class="platform tiktok">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+            </div>
+            <div class="platform whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </div>
+            <div class="platform facebook">
+                <i class="fab fa-facebook"></i>
+                <span>Facebook</span>
+            </div>
+            <div class="platform youtube">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+            </div>
+            <div class="platform twitter">
+                <i class="fab fa-twitter"></i>
+                <span>Twitter</span>
+            </div>
+        </div>
+        
+        <section class="quote-section">
+            <div class="quote">
+                "La tecnología no es buena ni mala, ni tampoco neutral. La tecnología es lo que hacemos con ella."
+            </div>
+            <div class="author">- Melvin Kranzberg</div>
+        </section>
+        
+        <!-- Cuestionario -->
+        <div class="quiz-container" id="quizContainer">
+            <h2>Test: ¿Cuánto sabes sobre el uso seguro de redes sociales?</h2>
+            
+            <div class="question">
+                <p>1. ¿Qué tipo de información no deberías compartir en redes sociales?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Tu dirección, teléfono o ubicación en tiempo real</label>
+                    <label><input type="radio" name="q1" value="b"> Tus canciones favoritas</label>
+                    <label><input type="radio" name="q1" value="c"> Fotografías de paisajes</label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>2. Si recibes un mensaje ofensivo o que te hace sentir incómodo, ¿qué debes hacer?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> Responder de la misma manera</label>
+                    <label><input type="radio" name="q2" value="b"> Guardar el secreto y no contárselo a nadie</label>
+                    <label><input type="radio" name="q2" value="c"> Bloquear a la persona và contárselo a un adulto de confianza</label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>3. ¿Qué configuración de privacidad es más recomendable?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Perfil público para que todos puedan ver mi contenido</label>
+                    <label><input type="radio" name="q3" value="b"> Perfil privado donde solo mis amigos aprobados vean lo que publico</label>
+                    <label><input type="radio" name="q3" value="c"> No configurar la privacidad, usar los ajustes por defecto</label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>4. ¿Qué deberías hacer antes de publicar una foto o comentario?</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Publicar inmediatamente sin pensarlo mucho</label>
+                    <label><input type="radio" name="q4" value="b"> Preguntarte si te sentirías bien si tu familia o profesores lo vieran</label>
+                    <label><input type="radio" name="q4" value="c"> Esperar a tener muchos "me gusta" en publicaciones anteriores</label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>5. ¿Es recomendable aceptar solicitudes de amistad de personas que no conoces?</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> Sí, cuantos más amigos, mejor</label>
+                    <label><input type="radio" name="q5" value="b"> Solo si tienen muchos amigos en común</label>
+                    <label><input type="radio" name="q5" value="c"> No, nunca se debe aceptar a desconocidos</label>
+                </div>
+            </div>
+            
+            <button id="evaluate">Evaluar</button>
+            
+            <div id="result"></div>
+        </div>
+        
+        <!-- Ficha del estudiante con resultados -->
+        <div class="student-card" id="studentCard">
+            <h3><i class="fas fa-user-graduate"></i> Resultados de la Evaluación</h3>
+            <div class="student-info">
+                <div class="info-item">
+                    <label>Nombres:</label>
+                    <span id="displayFirstName"></span>
+                </div>
+                <div class="info-item">
+                    <label>Apellidos:</label>
+                    <span id="displayLastName"></span>
+                </div>
+                <div class="info-item">
+                    <label>Grado:</label>
+                    <span id="displayGrade"></span>
+                </div>
+                <div class="info-item">
+                    <label>Sección:</label>
+                    <span id="displaySection"></span>
+                </div>
+                <div class="info-item">
+                    <label>Fecha:</label>
+                    <span id="displayDate"></span>
+                </div>
+            </div>
+            <div class="score-display">
+                Puntuación: <span id="displayScore"></span>/5
+            </div>
+        </div>
+        
+        <!-- Botón para comenzar actividad al final de la página -->
+        <button class="start-activity-btn" id="startActivityBtn">
+            <i class="fas fa-play-circle"></i> Comenzar Actividad
+        </button>
+    </div>
+    
+    <!-- Modal para datos del estudiante -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2><i class="fas fa-user-edit"></i> Datos del Estudiante</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="firstName">Nombres:</label>
+                    <input type="text" id="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Apellidos:</label>
+                    <input type="text" id="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="grade">Grado:</label>
+                    <select id="grade" required>
+                        <option value="">Seleccione el grado</option>
+                        <option value="1ero">1ero</option>
+                        <option value="2do">2do</option>
+                        <option value="3ero">3ero</option>
+                        <option value="4to">4to</option>
+                        <option value="5to">5to</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="section">Sección:</label>
+                    <select id="section" required>
+                        <option value="">Seleccione la sección</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Fecha:</label>
+                    <input type="date" id="date" required>
+                </div>
+                <button type="submit">Comenzar Evaluación</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 - Educación en Redes Sociales para Jóvenes</p>
+    </footer>
+
+    <script>
+        // Obtener elementos del DOM
+        const startActivityBtn = document.getElementById('startActivityBtn');
+        const studentModal = document.getElementById('studentModal');
+        const closeModal = document.getElementById('closeModal');
+        const studentForm = document.getElementById('studentForm');
+        const quizContainer = document.getElementById('quizContainer');
+        const evaluateBtn = document.getElementById('evaluate');
+        const resultElement = document.getElementById('result');
+        const studentCard = document.getElementById('studentCard');
+        const backgroundIcons = document.getElementById('backgroundIcons');
+        
+        // Crear iconos animados en el fondo
+        function createAnimatedIcons() {
+            const icons = [
+                'fab fa-facebook-f facebook-icon',
+                'fab fa-instagram instagram-icon',
+                'fab fa-twitter twitter-icon',
+                'fab fa-youtube youtube-icon',
+                'fab fa-tiktok tiktok-icon',
+                'fab fa-whatsapp whatsapp-icon',
+                'fab fa-snapchat-ghost snapchat-icon',
+                'fab fa-discord discord-icon'
+            ];
+            
+            for (let i = 0; i < 25; i++) {
+                const icon = document.createElement('i');
+                const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                icon.className = `icon ${randomIcon}`;
+                
+                // Posición aleatoria
+                icon.style.left = `${Math.random() * 100}%`;
+                icon.style.animationDelay = `${Math.random() * 15}s`;
+                icon.style.fontSize = `${Math.random() * 3 + 2}rem`;
+                icon.style.animation = `float ${15 + Math.random() * 10}s infinite linear, glow ${3 + Math.random() * 4}s infinite ease-in-out`;
+                
+                backgroundIcons.appendChild(icon);
+            }
+        }
+        
+        // Mostrar modal al hacer clic en el botón "Comenzar Actividad"
+        startActivityBtn.addEventListener('click', function() {
+            studentModal.style.display = 'flex';
+        });
+        
+        // Cerrar modal
+        closeModal.addEventListener('click', function() {
+            studentModal.style.display = 'none';
+        });
+        
+        // Cerrar modal al hacer clic fuera del contenido
+        studentModal.addEventListener('click', function(e) {
+            if (e.target === studentModal) {
+                studentModal.style.display = 'none';
+            }
+        });
+        
+        // Procesar formulario de datos del estudiante
+        studentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener valores del formulario
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const grade = document.getElementById('grade').value;
+            const section = document.getElementById('section').value;
+            const date = document.getElementById('date').value;
+            
+            // Formatear fecha para mostrar
+            const formattedDate = new Date(date).toLocaleDateString('es-ES', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            
+            // Guardar datos en el almacenamiento local
+            localStorage.setItem('studentData', JSON.stringify({
+                firstName,
+                lastName,
+                grade,
+                section,
+                date: formattedDate
+            }));
+            
+            // Ocultar modal y mostrar cuestionario
+            studentModal.style.display = 'none';
+            quizContainer.style.display = 'block';
+            
+            // Desplazarse suavemente al cuestionario
+            quizContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Evaluar respuestas
+        evaluateBtn.addEventListener('click', function() {
+            // Respuestas correctas
+            const correctAnswers = {
+                q1: 'a',
+                q2: 'c',
+                q3: 'b',
+                q4: 'b',
+                q5: 'c'
+            };
+            
+            let score = 0;
+            
+            // Comprobar cada pregunta
+            for (let i = 1; i <= 5; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name=${questionName}]:checked`);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                    }
+                }
+            }
+            
+            // Obtener datos del estudiante del almacenamiento local
+            const studentData = JSON.parse(localStorage.getItem('studentData'));
+            
+            // Mostrar ficha del estudiante con resultados
+            document.getElementById('displayFirstName').textContent = studentData.firstName;
+            document.getElementById('displayLastName').textContent = studentData.lastName;
+            document.getElementById('displayGrade').textContent = studentData.grade;
+            document.getElementById('displaySection').textContent = studentData.section;
+            document.getElementById('displayDate').textContent = studentData.date;
+            document.getElementById('displayScore').textContent = score;
+            
+            // Ocultar cuestionario y mostrar resultados
+            quizContainer.style.display = 'none';
+            studentCard.style.display = 'block';
+            
+            // Desplazarse suavemente a los resultados
+            studentCard.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Establecer la fecha actual como valor predeterminado
+        document.getElementById('date').valueAsDate = new Date();
+        
+        // Crear iconos animados al cargar la página
+        createAnimatedIcons();
+        
+        // Animación de elementos al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.card, .social-media-definition, .quote-section, .platform, .quiz-container');
+            
+            animatedElements.forEach(element => {
+                element.classList.add('animated');
+            });
+            
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.style.animation = 'fadeInUp 1s forwards';
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkScroll);
+            checkScroll(); // Verificar al cargar la página
+        });
+    </script>
+</body>
+</html>
